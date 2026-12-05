@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ResolveMart — Online Shopping Wrong Product Complaint Platform</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Global Top Bar -->
+  <header class="top-navbar">
+    <!-- Every Top-Left Corner: Help & Support -->
+    <div class="nav-left">
+      <button type="button" id="openSupportBtn" class="help-btn" title="Help & Support">
+        <span>&#10067;</span>
+        <span>Help &amp; Support</span>
+      </button>
+    </div>
+
+    <!-- Center Brand + Navigation -->
+    <div class="nav-center" id="brandHomeBtn">
+      <span class="brand-mark">RM</span>
+      <div>
+        <span class="brand-title">ResolveMart</span>
+        <span class="brand-subtitle">Wrong &amp; Defective Product Complaint Portal</span>
+      </div>
+      <nav id="mainNavLinks" class="nav-links hidden">
+        <button type="button" class="nav-tab" data-nav="home" id="navHomeBtn">Home Apps</button>
+        <button type="button" class="nav-tab" data-nav="dashboard" id="navDashboardBtn">Customer Dashboard</button>
+        <button type="button" class="nav-tab hidden" data-nav="manager" id="navManagerBtn">Company Manager Inbox</button>
+      </nav>
+    </div>
+
+    <!-- Top-Right Corner: Profile & Account Accessory -->
+    <div class="nav-right">
+      <div id="guestAccountPill">
+        <button type="button" class="btn btn-secondary btn-sm" id="topAuthSwitchBtn">Account / Sign In</button>
+      </div>
+
+      <div id="profileWrapper" class="profile-wrapper hidden">
+        <button type="button" id="profileTriggerBtn" class="profile-trigger">
+          <span class="avatar-circle" id="profileAvatarInitials">U</span>
+          <span class="profile-meta">
+            <span class="profile-name" id="profileHeaderName">User</span>
+            <span class="profile-role" id="profileHeaderRole">Customer</span>
+          </span>
+          <span style="font-size:11px;color:#64748b;">&#9662;</span>
+        </button>
+
+        <div id="profileDropdown" class="profile-dropdown hidden">
+          <div class="dropdown-header">
+            <strong id="ddFullName">User Name</strong>
+            <span id="ddEmail">user@example.com</span>
+            <span id="ddMobile" style="margin-top:2px;">+91 9876543210</span>
+            <span id="ddBadgeLine" class="hidden" style="color:#15803d;font-weight:700;margin-top:4px;"></span>
+          </div>
+          <div class="dropdown-stats">
+            <div class="mini-stat">
+              <b id="ddTotalCount">0</b>
+              <span>Complaints</span>
+            </div>
+            <div class="mini-stat">
+              <b id="ddVisitedCount">0</b>
+              <span>Company Visited</span>
+            </div>
+          </div>
+          <button type="button" class="dropdown-item" id="ddEditProfileBtn">
+            <span>&#9998; Edit Profile &amp; Alerts</span>
+            <span>&#8250;</span>
+          </button>
+          <button type="button" class="dropdown-item" id="ddPaymentsBtn">
+            <span>&#8377; Payment &amp; ₹149 Receipts</span>
+            <span>&#8250;</span>
+          </button>
+          <button type="button" class="dropdown-item" id="ddPasswordBtn">
+            <span>&#128274; Change Password</span>
+            <span>&#8250;</span>
+          </button>
+          <button type="button" class="dropdown-item" id="ddDashboardBtn">
+            <span>&#128203; My Dashboard</span>
+            <span>&#8250;</span>
+          </button>
+          <button type="button" class="dropdown-item danger" id="ddLogoutBtn">
+            <span>&#10162; Logout</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- 1. AUTH VIEW: LOGIN OR REGISTRATION WITH VALIDATION ERRORS -->
+    <section id="viewAuth" class="auth-wrapper">
+      <div class="card">
+        <div style="text-align:center;margin-bottom:18px;">
+          <h2 style="margin:0 0 6px;">Welcome to ResolveMart</h2>
+          <p style="margin:0;color:var(--text-secondary);font-size:14px;">
+            Report wrong or defective items from Amazon, Flipkart, Meesho, Ajio &amp; Myntra in one place.
+          </p>
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tabLoginBtn">Login</button>
+          <button type="button" class="auth-tab" id="tabRegisterBtn">Registration</button>
+        </div>
+
+        <div id="authBanner" class="alert-banner hidden"></div>
+
+        <!-- Login Form -->
+        <form id="loginForm" novalidate>
+          <div class="form-group" style="margin-bottom:14px;">
+            <label for="loginEmail">Email Address <span class="req-star">*</span></label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="e.g. mani@example.com" />
+            <span class="error-text" id="err_login_email"></span>
+          </div>
+          <div class="form-group" style="margin-bottom:16px;">
+            <label for="loginPassword">Password <span class="req-star">*</span></label>
+            <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" />
+            <span class="error-text" id="err_login_password"></span>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Login to Account</button>
+        </form>
+
+        <!-- Registration Form -->
+        <form id="registerForm" class="hidden" novalidate>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label for="regName">Full Name <span class="req-star">*</span></label>
+              <input type="text" id="regName" class="form-control" placeholder="Enter your full name" />
+              <span class="error-text" id="err_reg_full_name"></span>
+            </div>
+            <div class="form-group">
+              <label for="regEmail">Email Address <span class="req-star">*</span></label>
+              <input type="email" id="regEmail" class="form-control" placeholder="name@example.com" />
+              <span class="error-text" id="err_reg_email"></span>
+            </div>
+            <div class="form-group">
+              <label for="regMobile">Mobile Number <span class="req-star">*</span></label>
+              <input type="tel" id="regMobile" class="form-control" maxlength="10" placeholder="10-digit mobile no." />
+              <span class="error-text" id="err_reg_mobile"></span>
+            </div>
+            <div class="form-group">
+              <label for="regRole">Account Type <span class="req-star">*</span></label>
+              <select id="regRole" class="form-control">
+                <option value="customer">Customer (File Complaints)</option>
+                <option value="manager">Shopping Platform Manager</option>
+              </select>
+              <span class="error-text" id="err_reg_role"></span>
+            </div>
+            <div class="form-group hidden" id="regPlatformGroup">
+              <label for="regPlatform">Company Platform <span class="req-star">*</span></label>
+              <select id="regPlatform" class="form-control">
+                <option value="">-- Select Platform --</option>
+                <option value="amazon">Amazon</option>
+                <option value="flipkart">Flipkart</option>
+                <option value="meesho">Meesho</option>
+                <option value="ajio">Ajio</option>
+                <option value="myntra">Myntra</option>
+              </select>
+              <span class="error-text" id="err_reg_platform_code"></span>
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Password <span class="req-star">*</span></label>
+              <input type="password" id="regPassword" class="form-control" placeholder="Min 6 characters" />
+              <span class="error-text" id="err_reg_password"></span>
+            </div>
+            <div class="form-group">
+              <label for="regConfirmPassword">Confirm Password <span class="req-star">*</span></label>
+              <input type="password" id="regConfirmPassword" class="form-control" placeholder="Re-enter password" />
+              <span class="error-text" id="err_reg_confirm_password"></span>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:12px;">Create Account</button>
+        </form>
+
+        <!-- Demo Quick Login Helpers -->
+        <div class="demo-box">
+          <h4>Quick Demo Login (For Localhost Testing):</h4>
+          <div class="demo-chips">
+            <button type="button" class="demo-chip" data-demo-email="mani@example.com" data-demo-pass="Mani@123">Customer: Manikandan</button>
+            <button type="button" class="demo-chip" data-demo-email="amazon.mgr@company.com" data-demo-pass="Manager@123">Amazon Manager</button>
+            <button type="button" class="demo-chip" data-demo-email="flipkart.mgr@company.com" data-demo-pass="Manager@123">Flipkart Manager</button>
+            <button type="button" class="demo-chip" data-demo-email="meesho.mgr@company.com" data-demo-pass="Manager@123">Meesho Manager</button>
+            <button type="button" class="demo-chip" data-demo-email="ajio.mgr@company.com" data-demo-pass="Manager@123">Ajio Manager</button>
+            <button type="button" class="demo-chip" data-demo-email="myntra.mgr@company.com" data-demo-pass="Manager@123">Myntra Manager</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 & 3. HOME PAGE CONTAINING ALL APPS + MULTI-PLATFORM SELECTION AT ONCE -->
+    <section id="viewHome" class="hidden">
+      <div class="hero-box">
+        <div>
+          <h1>All Online Shopping Platforms in One Complaint Portal</h1>
+          <p>
+            Received a wrong or defective item and the shopping app ignored or declined your claim?
+            Select <strong>one, multiple, or all shopping apps at once</strong> below and escalate directly to the company managers.
+          </p>
+        </div>
+        <div>
+          <button type="button" class="btn btn-secondary" id="homeGoDashboardBtn">View My Complaints</button>
+        </div>
+      </div>
+
+      <div class="section-bar">
+        <div>
+          <h2 style="margin:0;font-size:19px;">Select Shopping Platform(s) for Your Complaint</h2>
+          <span style="font-size:13px;color:var(--text-muted);">
+            Click multiple cards (e.g., Amazon + Flipkart + Meesho) to file them together in one submission.
+          </span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-secondary btn-sm" id="selectAllPlatformsBtn">Select All Apps</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="clearPlatformsBtn">Clear</button>
+        </div>
+      </div>
+
+      <div id="platformSelectionError" class="alert-banner alert-error hidden"></div>
+
+      <div id="platformGrid" class="platform-grid"></div>
+
+      <div class="selection-footer">
+        <div>
+          <strong id="selectedCountLabel">0 platforms selected</strong>
+          <span id="selectedNamesLabel" style="display:block;font-size:13px;color:var(--text-muted);">
+            Select at least one online shopping platform to continue.
+          </span>
+        </div>
+        <button type="button" class="btn btn-primary" id="startMultiComplaintBtn">
+          Continue to Complaint Details &#8594;
+        </button>
+      </div>
+    </section>
+
+    <!-- 4. MULTI-PLATFORM COMPLAINT FORM (ALL FIELDS REQUIRED + VALIDATION ERRORS) -->
+    <section id="viewComplaintForm" class="hidden">
+      <div class="stepper">
+        <span class="step-pill done">1. Select Shopping Apps</span>
+        <span class="step-pill active">2. Details, Evidence &amp; Bill Invoice</span>
+        <span class="step-pill">3. Response Speed (₹149 Quick / Normal)</span>
+        <span class="step-pill">4. Thank You</span>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+          <div>
+            <h2 style="margin:0 0 4px;">Fill Complaint Details &amp; Evidence</h2>
+            <p style="margin:0;font-size:13px;color:var(--text-muted);">
+              All fields marked with <span class="req-star">*</span> must be filled with valid photo evidence and bill invoice.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="formGoBackPlatformsBtn">
+            &#8592; Go Back &amp; Change Apps
+          </button>
+        </div>
+
+        <div id="complaintFormBanner" class="alert-banner alert-error hidden"></div>
+
+        <!-- Common Contact Info -->
+        <div class="platform-form-block" style="background:var(--bg-subtle);">
+          <h3 style="margin:0 0 12px;font-size:15px;">Customer Contact &amp; Filing Date</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="commonMobileNo">Mobile Number <span class="req-star">*</span></label>
+              <input type="tel" id="commonMobileNo" class="form-control" maxlength="10" placeholder="10-digit mobile number" />
+              <span class="error-text" id="err_common_mobile"></span>
+            </div>
+            <div class="form-group">
+              <label for="commonComplaintDate">Complaint Date <span class="req-star">*</span></label>
+              <input type="date" id="commonComplaintDate" class="form-control" />
+              <span class="error-text" id="err_common_date"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Per-selected platform forms -->
+        <div id="perPlatformFormsContainer"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;flex-wrap:wrap;gap:12px;">
+          <button type="button" class="btn btn-secondary" id="formGoBackBottomBtn">&#8592; Go Back</button>
+          <button type="button" class="btn btn-primary" id="proceedToTierBtn">
+            Next: Choose Response Speed &#8594;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RESPONSE SPEED (₹149 QUICK 7 HRS VS NORMAL 2 DAYS) -->
+    <section id="viewResponseTier" class="hidden">
+      <div class="stepper">
+        <span class="step-pill done">1. Select Shopping Apps</span>
+        <span class="step-pill done">2. Details, Evidence &amp; Bill Invoice</span>
+        <span class="step-pill active">3. Response Speed (₹149 Quick / Normal)</span>
+        <span class="step-pill">4. Thank You</span>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+          <div>
+            <h2 style="margin:0 0 4px;">Choose Company Response Speed</h2>
+            <p style="margin:0;font-size:13px;color:var(--text-muted);">
+              Choose normal 2-day response or pay ₹149/- for priority company response within 7 hours.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="tierGoBackBtn">&#8592; Go Back &amp; Edit Details</button>
+        </div>
+
+        <div id="tierErrorBanner" class="alert-banner alert-error hidden"></div>
+
+        <div class="tier-grid">
+          <div class="tier-card selected" id="tierNormalCard" data-tier="normal">
+            <span class="badge badge-normal">Standard Escalation</span>
+            <div class="tier-price">Free (₹0)</div>
+            <strong style="display:block;margin-bottom:6px;">Normal Response within 2 Days (48 Hrs)</strong>
+            <p style="margin:0;font-size:13px;color:var(--text-secondary);">
+              Routed to the selected shopping platform manager(s) in the standard review queue.
+            </p>
+          </div>
+
+          <div class="tier-card" id="tierQuickCard" data-tier="quick">
+            <span class="badge badge-quick">&#9889; Express Priority</span>
+            <div class="tier-price" style="color:var(--primary);">₹149/-</div>
+            <strong style="display:block;margin-bottom:6px;">Quick Response within 7 Hours</strong>
+            <p style="margin:0;font-size:13px;color:var(--text-secondary);">
+              Pinned at the top of the company manager inbox with urgent 7-hour SLA &amp; instant payment receipt.
+            </p>
+          </div>
+        </div>
+
+        <!-- Payment Box shown only when Quick ₹149 is selected -->
+        <div id="quickPaymentPanel" class="payment-panel hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <h3 style="margin:0;font-size:16px;">Pay ₹149/- for 7-Hour Quick Company Response</h3>
+            <span class="badge badge-quick">Amount Payable: ₹149.00</span>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="payMethod">Payment Method <span class="req-star">*</span></label>
+              <select id="payMethod" class="form-control">
+                <option value="">-- Select Payment Mode --</option>
+                <option value="UPI">UPI (GPay / PhonePe / Paytm)</option>
+                <option value="Card">Debit / Credit Card</option>
+                <option value="NetBanking">NetBanking</option>
+              </select>
+              <span class="error-text" id="err_pay_method"></span>
+            </div>
+            <div class="form-group">
+              <label for="payRef">UPI ID / Card Last 4 Digits / Bank Ref <span class="req-star">*</span></label>
+              <input type="text" id="payRef" class="form-control" placeholder="e.g. mani@okaxis or 4242" />
+              <span class="error-text" id="err_pay_ref"></span>
+            </div>
+          </div>
+          <div style="margin-top:8px;">
+            <button type="button" class="demo-chip" id="fillDemoUpiBtn">Auto-fill Demo UPI (mani@okaxis)</button>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <button type="button" class="btn btn-secondary" id="tierGoBackBottomBtn">&#8592; Go Back</button>
+          <button type="button" class="btn btn-primary" id="finalSubmitComplaintBtn">
+            Submit Complaint (Free / Normal)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. THANK YOU PAGE -->
+    <section id="viewThankYou" class="hidden">
+      <div class="card thankyou-card">
+        <div class="thankyou-icon">&#10003;</div>
+        <h1 style="margin:0 0 8px;">Thank You for Your Response!</h1>
+        <p style="margin:0 0 18px;color:var(--text-secondary);">
+          Your complaint report has been officially registered and routed to the selected online shopping platform manager(s).
+        </p>
+
+        <div id="thankYouSummaryBox" class="complaint-meta-grid" style="text-align:left;margin-bottom:20px;"></div>
+
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="thankYouDashboardBtn">
+            Go to Customer Dashboard
+          </button>
+          <button type="button" class="btn btn-secondary" id="thankYouHomeBtn">
+            Back to Home Apps
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 & 7. CUSTOMER DASHBOARD (LIST COMPLAINTS + GO BACK/EDIT + COMPANY IDENTIFICATION) -->
+    <section id="viewDashboard" class="hidden">
+      <div class="section-bar">
+        <div>
+          <h1 style="margin:0 0 4px;font-size:24px;">Customer Dashboard</h1>
+          <p style="margin:0;color:var(--text-muted);font-size:13px;">
+            Track your complaints, check Company Visit Identification when a platform views your report, or click Go Back / Edit for any correction.
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="dashFilterPlatform" class="form-control" style="width:auto;">
+            <option value="all">All Platforms</option>
+            <option value="amazon">Amazon</option>
+            <option value="flipkart">Flipkart</option>
+            <option value="meesho">Meesho</option>
+            <option value="ajio">Ajio</option>
+            <option value="myntra">Myntra</option>
+          </select>
+          <button type="button" class="btn btn-secondary btn-sm" id="refreshDashboardBtn">Refresh</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="customerStatsGrid"></div>
+      <div id="customerComplaintList" class="complaint-list"></div>
+    </section>
+
+    <!-- 5b. EDIT / CORRECTION COMPLAINT PAGE (GO BACK & FIX ANY FIELD) -->
+    <section id="viewEditComplaint" class="hidden">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+          <div>
+            <h2 style="margin:0 0 4px;">Edit / Correct Complaint Details</h2>
+            <p id="editSubtitle" style="margin:0;font-size:13px;color:var(--text-muted);"></p>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="editCancelBackBtn">
+            &#8592; Go Back to Dashboard
+          </button>
+        </div>
+
+        <div id="editFormBanner" class="alert-banner alert-error hidden"></div>
+
+        <form id="editComplaintForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="editOrderId">Order ID <span class="req-star">*</span></label>
+              <input type="text" id="editOrderId" class="form-control" />
+              <span class="error-text" id="err_edit_order_id"></span>
+            </div>
+            <div class="form-group">
+              <label for="editProductName">Product Name <span class="req-star">*</span></label>
+              <input type="text" id="editProductName" class="form-control" />
+              <span class="error-text" id="err_edit_product_name"></span>
+            </div>
+            <div class="form-group">
+              <label for="editOrderDate">Order / Delivery Date <span class="req-star">*</span></label>
+              <input type="date" id="editOrderDate" class="form-control" />
+              <span class="error-text" id="err_edit_order_date"></span>
+            </div>
+            <div class="form-group">
+              <label for="editComplaintDate">Complaint Date <span class="req-star">*</span></label>
+              <input type="date" id="editComplaintDate" class="form-control" />
+              <span class="error-text" id="err_edit_complaint_date"></span>
+            </div>
+            <div class="form-group">
+              <label for="editMobileNo">Mobile Number <span class="req-star">*</span></label>
+              <input type="tel" id="editMobileNo" class="form-control" maxlength="10" />
+              <span class="error-text" id="err_edit_mobile_no"></span>
+            </div>
+            <div class="form-group">
+              <label for="editBillNo">Bill / Invoice Number <span class="req-star">*</span></label>
+              <input type="text" id="editBillNo" class="form-control" />
+              <span class="error-text" id="err_edit_bill_invoice_no"></span>
+            </div>
+            <div class="form-group">
+              <label for="editIssueType">Issue Type <span class="req-star">*</span></label>
+              <select id="editIssueType" class="form-control">
+                <option value="">-- Select Issue --</option>
+                <option value="Wrong Product Delivered">Wrong Product Delivered</option>
+                <option value="Defective / Damaged Product">Defective / Damaged Product</option>
+                <option value="Missing Item / Accessories">Missing Item / Accessories</option>
+                <option value="Fake / Counterfeit Product">Fake / Counterfeit Product</option>
+                <option value="Empty Box Delivered">Empty Box Delivered</option>
+              </select>
+              <span class="error-text" id="err_edit_issue_type"></span>
+            </div>
+            <div class="form-group">
+              <label for="editAppStatus">Shopping App Response <span class="req-star">*</span></label>
+              <select id="editAppStatus" class="form-control">
+                <option value="">-- Select App Response --</option>
+                <option value="Declined by App">Declined by App</option>
+                <option value="Ignored / No Reply">Ignored / No Reply</option>
+                <option value="Delayed Beyond Return Window">Delayed Beyond Return Window</option>
+                <option value="Not Reported on App Yet">Not Reported on App Yet</option>
+              </select>
+              <span class="error-text" id="err_edit_app_response_status"></span>
+            </div>
+            <div class="form-group full">
+              <label for="editDescription">Complaint Description <span class="req-star">*</span></label>
+              <textarea id="editDescription" class="form-control"></textarea>
+              <span class="error-text" id="err_edit_description"></span>
+            </div>
+            <div class="form-group">
+              <label for="editPhotoInput">Replace Photo Evidence (Optional if already uploaded)</label>
+              <div class="file-upload-box">
+                <input type="file" id="editPhotoInput" accept=".jpg,.jpeg,.png,.webp,.svg" />
+                <div id="editPhotoPreview" class="file-preview-tag"></div>
+              </div>
+              <span class="error-text" id="err_edit_photo"></span>
+            </div>
+            <div class="form-group">
+              <label for="editBillInput">Replace Bill Invoice (Optional if already uploaded)</label>
+              <div class="file-upload-box">
+                <input type="file" id="editBillInput" accept=".pdf,.jpg,.jpeg,.png,.webp,.svg" />
+                <div id="editBillPreview" class="file-preview-tag"></div>
+              </div>
+              <span class="error-text" id="err_edit_bill"></span>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn btn-secondary" id="editCancelBottomBtn">&#8592; Go Back</button>
+            <button type="submit" class="btn btn-primary">Save Correction</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 7. COMPANY / PLATFORM MANAGER PORTAL -->
+    <section id="viewManager" class="hidden">
+      <div class="section-bar">
+        <div>
+          <h1 style="margin:0 0 4px;font-size:24px;" id="managerPortalTitle">Platform Manager Portal</h1>
+          <p style="margin:0;color:var(--text-muted);font-size:13px;" id="managerPortalSub">
+            Clicking "Visit &amp; Inspect" automatically displays your official Company Identification on the customer's dashboard.
+          </p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="refreshManagerBtn">Refresh Queue</button>
+      </div>
+
+      <div class="stats-grid" id="managerStatsGrid"></div>
+      <div id="managerComplaintList" class="complaint-list"></div>
+    </section>
+  </main>
+
+  <!-- Bottom-Right Corner Floating New Complaint Option -->
+  <button type="button" id="fabNewComplaintBtn" class="fab-new-complaint hidden">
+    <span>+</span>
+    <span>New Complaint</span>
+  </button>
+
+  <!-- Backdrop -->
+  <div id="modalBackdrop" class="overlay-backdrop hidden"></div>
+
+  <!-- Top-Left Corner Help & Support Drawer -->
+  <aside id="supportDrawer" class="support-drawer hidden">
+    <div class="drawer-header">
+      <div>
+        <strong style="font-size:16px;">Help &amp; Support</strong>
+        <span style="display:block;font-size:12px;color:var(--text-muted);">Quick answers &amp; escalation guidance</span>
+      </div>
+      <button type="button" class="close-icon-btn" id="closeSupportBtn">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div class="alert-banner alert-info" style="margin-bottom:14px;">
+        Need urgent help with an ignored Amazon, Flipkart, Meesho, Ajio, or Myntra complaint? Pick a topic or send a message below.
+      </div>
+
+      <h4 style="margin:0 0 8px;font-size:13px;color:var(--text-secondary);">Common Help Topics</h4>
+      <div id="faqContainer"></div>
+
+      <h4 style="margin:14px 0 6px;font-size:13px;color:var(--text-secondary);">Support Messages</h4>
+      <div id="supportChatBox" class="chat-box">
+        <div class="chat-msg support">
+          Hello! Welcome to ResolveMart Help &amp; Support. Ask any question about filing multi-app complaints, ₹149 Quick Response, or Company Visit Identification.
+        </div>
+      </div>
+
+      <form id="supportMsgForm" novalidate>
+        <div class="form-group">
+          <textarea id="supportMsgInput" class="form-control" rows="2" placeholder="Type your support question here..."></textarea>
+          <span class="error-text" id="err_support_msg"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm" style="width:100%;margin-top:6px;">
+          Send Support Message
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Profile Modals -->
+  <div id="editProfileModal" class="modal-box hidden">
+    <div class="modal-header">
+      <h3 style="margin:0;">Edit Profile &amp; Notification Settings</h3>
+      <button type="button" class="close-icon-btn" data-close-modal="editProfileModal">&times;</button>
+    </div>
+    <div id="editProfileBanner" class="alert-banner hidden"></div>
+    <form id="editProfileForm" novalidate>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label for="profName">Full Name <span class="req-star">*</span></label>
+        <input type="text" id="profName" class="form-control" />
+        <span class="error-text" id="err_prof_full_name"></span>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label for="profEmail">Email Address <span class="req-star">*</span></label>
+        <input type="email" id="profEmail" class="form-control" />
+        <span class="error-text" id="err_prof_email"></span>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label for="profMobile">Mobile Number <span class="req-star">*</span></label>
+        <input type="tel" id="profMobile" class="form-control" maxlength="10" />
+        <span class="error-text" id="err_prof_mobile"></span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;font-size:13px;">
+        <label><input type="checkbox" id="profNotifyEmail" /> Receive Email updates when company visits my complaint</label>
+        <label><input type="checkbox" id="profNotifySms" /> Receive SMS alerts on Mobile No.</label>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Save Profile</button>
+    </form>
+  </div>
+
+  <div id="paymentsModal" class="modal-box hidden">
+    <div class="modal-header">
+      <h3 style="margin:0;">Payment &amp; ₹149 Quick Response Receipts</h3>
+      <button type="button" class="close-icon-btn" data-close-modal="paymentsModal">&times;</button>
+    </div>
+    <div id="paymentsListContainer"></div>
+  </div>
+
+  <div id="passwordModal" class="modal-box hidden">
+    <div class="modal-header">
+      <h3 style="margin:0;">Change Account Password</h3>
+      <button type="button" class="close-icon-btn" data-close-modal="passwordModal">&times;</button>
+    </div>
+    <div id="passwordBanner" class="alert-banner hidden"></div>
+    <form id="changePasswordForm" novalidate>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label for="currPass">Current Password <span class="req-star">*</span></label>
+        <input type="password" id="currPass" class="form-control" />
+        <span class="error-text" id="err_pw_current_password"></span>
+      </div>
+      <div class="form-group" style="margin-bottom:12px;">
+        <label for="newPass">New Password <span class="req-star">*</span></label>
+        <input type="password" id="newPass" class="form-control" />
+        <span class="error-text" id="err_pw_new_password"></span>
+      </div>
+      <div class="form-group" style="margin-bottom:14px;">
+        <label for="confNewPass">Confirm New Password <span class="req-star">*</span></label>
+        <input type="password" id="confNewPass" class="form-control" />
+        <span class="error-text" id="err_pw_confirm_new_password"></span>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Update Password</button>
+    </form>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
